@@ -1,15 +1,24 @@
 .ui-stat-strip {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
   gap: var(--space-2) var(--space-6);
   margin: 0;
 
+  /*
+   * Each stat spans three shared rows (label, value, note), so the numbers in a row line up
+   * even when one label wraps onto two lines. Short labels sit just above their number.
+   */
   & > div {
-    flex: 1 1 8rem;
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    min-width: 0;
     padding-block: var(--space-2);
   }
 
   & dt {
+    align-self: end;
     color: var(--color-muted);
     font-size: var(--text-xs);
     font-weight: 600;
@@ -22,27 +31,37 @@
     font-family: var(--font-display);
     font-size: var(--text-xl);
     font-weight: 600;
+    overflow-wrap: anywhere;
   }
 
-  & [data-tone="success"] dd {
+  & .ui-stat-strip__note {
+    color: var(--color-muted);
+    font-family: var(--font-ui);
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  & [data-tone="success"] dd.num {
     color: var(--color-success);
   }
 
-  & [data-tone="danger"] dd {
+  & [data-tone="danger"] dd.num {
     color: var(--color-danger);
   }
 
-  & [data-tone="info"] dd {
+  & [data-tone="info"] dd.num {
     color: var(--color-info);
   }
 
-  & [data-tone="accent"] dd {
+  & [data-tone="accent"] dd.num {
     color: var(--color-accent);
   }
 }
 
+/* Two even columns on phones. */
 @media (max-width: 599px) {
-  .ui-stat-strip > div {
-    flex-basis: 40%;
+  .ui-stat-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-4);
   }
 }

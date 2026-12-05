@@ -1,7 +1,7 @@
 import { ROLE_LABELS } from "@milk/shared";
-import { LogOut, Milk, Plus } from "lucide-react";
+import { LogOut, Milk } from "lucide-react";
 import { useEffect } from "react";
-import { Form, Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigate, useNavigation, useRouteLoaderData } from "react-router";
+import { Form, NavLink, Outlet, ScrollRestoration, useNavigate, useNavigation, useRouteLoaderData } from "react-router";
 import { onSessionEnded } from "../../lib/session";
 import type { appLoader } from "../appLoader";
 import { NAV_GROUP_LABELS, NAV_GROUPS, navItemsFor } from "../navigation";
@@ -14,8 +14,6 @@ export function AppShell() {
   const navigation = useNavigation();
   const navigate = useNavigate();
   const items = navItemsFor(session?.permissions ?? []);
-  const location = useLocation();
-  const showAddEntry = (session?.permissions.includes("daily-entries:write") ?? false) && location.pathname !== "/register";
 
   useEffect(
     () => onSessionEnded(() => void navigate("/login?expired=1", { replace: true })),
@@ -82,12 +80,6 @@ export function AppShell() {
         <Outlet />
       </main>
 
-      {showAddEntry && (
-        <Link to="/register" className="app-shell__fab" viewTransition aria-label="Enter milk in the daily register">
-          <Plus aria-hidden="true" size={26} strokeWidth={2.5} />
-          <span>Enter milk</span>
-        </Link>
-      )}
       <MobileTabBar items={items} />
       <ScrollRestoration />
     </div>

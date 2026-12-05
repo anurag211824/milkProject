@@ -42,3 +42,15 @@
     outline-offset: 1px;
   }
 }
+
+/* Phones: the choices fill the width, so each one is a bigger target and the rows line up. */
+@media (max-width: 599px) {
+  .ui-segmented {
+    display: flex;
+    width: 100%;
+
+    & .ui-segmented__option {
+      flex: 1 1 auto;
+    }
+  }
+}

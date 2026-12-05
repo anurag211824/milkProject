@@ -1,7 +1,8 @@
-import { ChevronRight, Moon, Sun } from "lucide-react";
+import { ChevronRight, Moon, Plus, Sun } from "lucide-react";
 import { Link, useLoaderData, useRouteLoaderData } from "react-router";
 import type { appLoader } from "../../../app/appLoader";
 import { navItemsFor } from "../../../app/navigation";
+import { ButtonLink } from "../../../components/ui/Button";
 import { Chip } from "../../../components/ui/Chip";
 import { currentSession, formatLongDate, todayIso } from "../../../lib/format";
 import { TodayDashboard } from "../components/TodayDashboard";
@@ -15,6 +16,8 @@ export function HomePage() {
   const tasks = navItemsFor(session?.permissions ?? []).filter((item) => item.task);
   const sessionNow = currentSession();
   const firstName = session?.user.name.split(" ")[0] ?? "";
+  // Without the dashboard, the register is already the first tile below.
+  const canEnterMilk = session?.permissions.includes("daily-entries:write") ?? false;
 
   return (
     <div className="home-page">
@@ -28,6 +31,11 @@ export function HomePage() {
       {dashboard && (
         <>
           <h1 className="home-page__title">{firstName ? `Namaste, ${firstName}` : "Today"}</h1>
+          {canEnterMilk && (
+            <ButtonLink to="/register" variant="primary" size="lg" icon={Plus} className="home-page__enter">
+              Enter milk
+            </ButtonLink>
+          )}
           <TodayDashboard money={money} reports={reports} />
         </>
       )}

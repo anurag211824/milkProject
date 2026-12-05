@@ -1,6 +1,13 @@
 .attendance-activity {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
+  min-width: 0;
+
+  /* On a narrow phone the table scrolls inside its own box instead of widening the page. */
+  & .attendance-activity__table {
+    overflow-x: auto;
+  }
 
   & .attendance-activity__months {
     width: 100%;
@@ -33,5 +40,11 @@
       color: var(--color-danger);
       font-weight: 600;
     }
+  }
+}
+
+@media (max-width: 599px) {
+  .attendance-activity .attendance-activity__months :is(th, td):not(:first-child) {
+    padding-inline: var(--space-2);
   }
 }

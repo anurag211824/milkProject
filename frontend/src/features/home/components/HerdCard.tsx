@@ -33,8 +33,10 @@ export function HerdCard({ cows }: { cows: DashboardCowSummary }) {
       <header className="herd-card__head">
         <div>
           <h2 id="dash-cows">Herd</h2>
-          <p className="num">
-            {cows.in_herd} cows on the farm · {formatLitres(cows.litres_today)} today · {formatLitres(cows.litres_yesterday)} yesterday
+          {/* The dot stays with the words before it, so a wrapped line never starts with "·". */}
+          <p className="num herd-card__summary">
+            <span>{cows.in_herd} cows on the farm&nbsp;·</span> <span>{formatLitres(cows.litres_today)} today&nbsp;·</span>{" "}
+            <span>{formatLitres(cows.litres_yesterday)} yesterday</span>
           </p>
         </div>
         {cowsPage && (

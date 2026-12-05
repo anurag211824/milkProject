@@ -4,3 +4,10 @@
   align-items: center;
   gap: var(--space-2);
 }
+
+/* Phones: the buttons stretch to fill each row, so the rows end evenly. */
+@media (max-width: 599px) {
+  .bill-actions > * {
+    flex: 1 1 auto;
+  }
+}

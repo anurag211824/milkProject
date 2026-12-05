@@ -143,3 +143,10 @@ One line per judgment call: decision — reason.
 - The business name, address and phone on bills still come from `.env` (`BUSINESS_NAME` and friends); the setup screen does not ask for them.
 - The home screen shows the owner a **Set up your farm** checklist (customers, cows, staff, staff logins) from `GET /dashboard/getting-started` (owner only). Each step links to its add form (`/customers/new`, `/cows?add=1`, `/staff?add=1`, `/users`) until done, then to its list with a count. "Give staff a login" waits until there is staff. The card goes away when all four are done, or for good on that device with **Hide**, for farms that will never need some step.
 - `npm run db:fresh` empties the development database without seeding, to try the first run. `db:setup` and `db:reset` still load the sample data and logins.
+
+## Phone layout
+
+- The floating "Enter milk" button is gone. On phones it covered the Save bar on Milking, "Mark everyone present" on Attendance, and figures on every page. The register stays one tap away as the second tab, and Home has a full-width **Enter milk** button under the greeting for anyone who can enter milk.
+- Phone tabs use one-word names (`tabLabel` in `navigation.ts`: Register, Stock, Health, Activity, Logins, Account) so no label wraps. The sidebar and the More sheet keep the full names.
+- Stat strips line their numbers up across a row even when one label wraps (CSS subgrid), and a stat can carry a small note under its number ("to 12 customers"). Two even columns on phones.
+- Under 600px wide, choice buttons (segmented controls, Morning/Evening) split the full width, and rows of action buttons stretch to fill each row. Long emails and addresses in profile headers break rather than widen the page.

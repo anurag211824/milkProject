@@ -82,3 +82,16 @@
     }
   }
 }
+
+/* Phones: Morning and Evening split the full width, like the other choice buttons. */
+@media (max-width: 599px) {
+  .register-toolbar .register-toolbar__sessions {
+    display: flex;
+    width: 100%;
+
+    & button {
+      flex: 1;
+      justify-content: center;
+    }
+  }
+}

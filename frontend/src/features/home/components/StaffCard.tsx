@@ -28,7 +28,7 @@ export function StaffCard({ staff }: { staff: DashboardEmployeeSummary }) {
         <div>
           <h2 id="dash-staff">Staff</h2>
           <p>
-            {staff.working} working{staff.month_rate !== null && <> · <strong className="num">{staff.month_rate}%</strong> attendance this month</>}
+            {staff.working} working{staff.month_rate !== null && <>&nbsp;· <strong className="num">{staff.month_rate}%</strong> attendance this month</>}
           </p>
         </div>
         {can("attendance:read") && (

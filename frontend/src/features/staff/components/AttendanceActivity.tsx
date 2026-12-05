@@ -30,29 +30,31 @@ export function AttendanceActivity({ history }: { history: AttendanceHistory }) 
         emptyLabel="Not marked"
       />
       {history.months.length > 0 && (
-        <table className="attendance-activity__months">
-          <caption className="visually-hidden">Attendance by month</caption>
-          <thead>
-            <tr>
-              <th scope="col">Month</th>
-              <th scope="col">Present</th>
-              <th scope="col">Half day</th>
-              <th scope="col">Leave</th>
-              <th scope="col">Absent</th>
-            </tr>
-          </thead>
-          <tbody>
-            {[...history.months].reverse().map((month) => (
-              <tr key={month.month}>
-                <th scope="row">{monthLong(month.month)}</th>
-                <td className="num">{month.present}</td>
-                <td className="num">{month.half_day}</td>
-                <td className="num">{month.leave}</td>
-                <td className="num" data-bad={month.absent > 0 || undefined}>{month.absent}</td>
+        <div className="attendance-activity__table">
+          <table className="attendance-activity__months">
+            <caption className="visually-hidden">Attendance by month</caption>
+            <thead>
+              <tr>
+                <th scope="col">Month</th>
+                <th scope="col">Present</th>
+                <th scope="col">Half day</th>
+                <th scope="col">Leave</th>
+                <th scope="col">Absent</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {[...history.months].reverse().map((month) => (
+                <tr key={month.month}>
+                  <th scope="row">{monthLong(month.month)}</th>
+                  <td className="num">{month.present}</td>
+                  <td className="num">{month.half_day}</td>
+                  <td className="num">{month.leave}</td>
+                  <td className="num" data-bad={month.absent > 0 || undefined}>{month.absent}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );

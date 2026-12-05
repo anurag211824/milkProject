@@ -19,6 +19,7 @@
 
   & .ui-profile-header__main {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-2);
   }
 
@@ -46,6 +47,8 @@
     & dd {
       margin: 0;
       font-weight: 600;
+      /* A long email or address breaks instead of pushing the page wider than the phone. */
+      overflow-wrap: anywhere;
     }
 
     & a {
@@ -68,5 +71,12 @@
     & .ui-profile-header__actions {
       grid-column: auto;
     }
+  }
+}
+
+/* Phones: the buttons stretch to fill each row, so the rows end evenly. */
+@media (max-width: 599px) {
+  .ui-profile-header .ui-profile-header__actions > * {
+    flex: 1 1 auto;
   }
 }

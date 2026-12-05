@@ -45,7 +45,11 @@ export function TodayDashboard({ money, reports }: { money: boolean; reports: bo
           label="Today"
           stats={[
             { label: "Milk milked", value: formatLitres(today.milk_produced.total), tone: "success" },
-            { label: `Milk given (${today.milk_given.customers} customers)`, value: formatLitres(today.milk_given.total) },
+            {
+              label: "Milk given",
+              value: formatLitres(today.milk_given.total),
+              note: `to ${today.milk_given.customers} ${today.milk_given.customers === 1 ? "customer" : "customers"}`,
+            },
             { label: "Deliveries done", value: `${today.deliveries.done} of ${today.deliveries.done + today.deliveries.pending}` },
             { label: "Staff at work", value: `${working} of ${expected}` },
           ]}

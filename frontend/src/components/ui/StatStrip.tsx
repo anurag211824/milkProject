@@ -3,6 +3,8 @@ import "./StatStrip.css";
 export interface Stat {
   label: string;
   value: string;
+  /** A short line under the value, for example "to 12 customers". */
+  note?: string;
   tone?: "default" | "success" | "danger" | "info" | "accent";
 }
 
@@ -14,6 +16,7 @@ export function StatStrip({ stats, label }: { stats: readonly Stat[]; label: str
         <div key={stat.label} data-tone={stat.tone ?? "default"}>
           <dt>{stat.label}</dt>
           <dd className="num">{stat.value}</dd>
+          {stat.note && <dd className="ui-stat-strip__note">{stat.note}</dd>}
         </div>
       ))}
     </dl>

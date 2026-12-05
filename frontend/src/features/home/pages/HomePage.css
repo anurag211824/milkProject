@@ -94,6 +94,11 @@
   .home-page .home-page__tasks {
     grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
   }
+
+  /* Full width on phones; its natural size next to the sidebar. */
+  .home-page .home-page__enter {
+    justify-self: start;
+  }
 }
 
 @keyframes home-page-tile-in {

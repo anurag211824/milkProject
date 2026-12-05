@@ -20,7 +20,7 @@ export function MobileTabBar({ items }: { items: readonly NavItem[] }) {
         {tabs.map((item) => (
           <NavLink key={item.to} to={item.to} end={item.to === "/"} className="mobile-tab-bar__tab" viewTransition>
             <item.icon aria-hidden="true" size={22} />
-            <span>{item.label}</span>
+            <span>{item.tabLabel ?? item.label}</span>
           </NavLink>
         ))}
         {overflow && (
