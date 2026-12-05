@@ -1,0 +1,44 @@
+# Render Blueprint: one Postgres database and one web service (the API and the app in one process).
+# In Render: New > Blueprint, pick this repository, then Apply. Render creates both and links them.
+#
+# Free plan: the site sleeps after 15 minutes without visits (the next visit takes about a minute),
+# and Render deletes a free database 30 days after it is created unless you upgrade it.
+# To upgrade, change both `plan: free` lines (for example to `starter` and `basic-256mb`).
+
+databases:
+  - name: milk-db
+    databaseName: milk_business
+    user: milk
+    plan: free
+    region: singapore # closest Render region to India
+    postgresMajorVersion: "16"
+    # Only the web service can reach the database; no connections from outside Render.
+    ipAllowList: []
+
+services:
+  - type: web
+    name: milk-business
+    runtime: node # version comes from .nvmrc
+    plan: free
+    region: singapore # must match the database for the private connection
+    # The build needs the dev tools (TypeScript, Vite), so they are installed even if NODE_ENV is set.
+    buildCommand: npm ci --include=dev && npm run build
+    # On every start: apply new migrations, load the sample data and logins if they are not there yet
+    # (does nothing once loaded), then serve. start.js sets NODE_ENV=production itself.
+    startCommand: node backend/dist/db/cli/migrate.js && node backend/dist/db/cli/seedDemo.js && exec node backend/dist/start.js
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: milk-db
+          property: connectionString
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: TOKEN_HASH_SECRET
+        generateValue: true
+      - key: WHATSAPP_VERIFY_TOKEN
+        generateValue: true
+      - key: BUSINESS_TZ
+        value: Asia/Kolkata
+      - key: BUSINESS_NAME
+        value: Milk Business

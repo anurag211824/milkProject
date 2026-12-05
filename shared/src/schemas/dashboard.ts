@@ -26,6 +26,15 @@ export const dashboardAlertSchema = z.object({
 });
 export type DashboardAlert = z.infer<typeof dashboardAlertSchema>;
 
+/** Counts behind the owner's "Set up your farm" checklist. */
+export const gettingStartedSchema = z.object({
+  customers: z.number().int(),
+  cows: z.number().int(),
+  staff: z.number().int(),
+  staff_logins: z.number().int(),
+});
+export type GettingStarted = z.infer<typeof gettingStartedSchema>;
+
 export const dashboardTodaySchema = z.object({
   date: z.string(),
   milk_produced: sessionLitres.extend({ cows_milked: z.number().int() }),

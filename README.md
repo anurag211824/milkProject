@@ -114,6 +114,16 @@ npm start                     # one process on PORT: the API at /api/v1 and the 
 - Back up the database daily, for example `pg_dump -Fc milk_business > milk-$(date +%F).dump`, and keep copies off the server.
 - Logs are JSON lines (pino) with a request id. The same id is sent back as `X-Request-Id`, so a user's error can be matched to a log line.
 
+### Deploying to Render
+
+`render.yaml` sets up a free Postgres database and one web service in Singapore, linked together, with the secrets generated for you.
+
+1. Push this repository to GitHub.
+2. In Render: **New > Blueprint**, pick the repository, then **Apply**.
+3. Open the site's `onrender.com` link when the first deploy finishes. Sign in as `vikram.owner@example.test` / `Owner@123` and change the password.
+
+Each start applies new migrations, then loads the sample data and logins if they are not there yet, so it is a demo site. On the free plan the site sleeps after 15 minutes without visits, and Render deletes the database 30 days after it is created unless you upgrade it.
+
 ## Built-in safety
 
 - **No double saves.** Every save from the app carries an `Idempotency-Key`. If the network drops and the request is retried, the server returns the first answer instead of recording a second payment, bill or entry. Keys are kept for 24 hours.
