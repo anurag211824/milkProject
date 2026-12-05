@@ -1,0 +1,17 @@
+.edit-milk {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+
+  & .ui-input {
+    width: 100%;
+  }
+
+  & .edit-milk__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3);
+    width: 100%;
+  }
+}

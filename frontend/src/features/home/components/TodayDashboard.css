@@ -1,0 +1,48 @@
+.today-dashboard {
+  display: grid;
+  gap: var(--space-6);
+
+  & h2 {
+    font-size: var(--text-lg);
+  }
+
+  & .today-dashboard__section {
+    display: grid;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  & .today-dashboard__charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--space-4);
+  }
+
+  & .today-dashboard__card {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    border: 1px solid transparent;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    min-width: 0;
+  }
+
+  & .today-dashboard__owed {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    text-decoration: none;
+
+    &:hover {
+      border-color: var(--color-primary);
+    }
+  }
+}

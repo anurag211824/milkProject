@@ -1,0 +1,41 @@
+.ui-status-screen {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  max-width: 34rem;
+  margin: var(--space-7) auto;
+  padding: 0 var(--space-4);
+  text-align: center;
+
+  & .ui-status-screen__icon {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+
+  & .ui-status-screen__code {
+    color: var(--color-muted);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  & h1 {
+    font-size: var(--text-2xl);
+  }
+
+  & .ui-status-screen__body {
+    color: var(--color-muted);
+  }
+
+  & .ui-status-screen__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+}

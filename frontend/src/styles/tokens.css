@@ -1,0 +1,152 @@
+/* Design tokens: the only source of colour, spacing, radius, shadow, easing and type scale. */
+:root {
+  color-scheme: light;
+
+  /* Palette (light): cool blue-grey surfaces and a calm blue for actions; green only means success. */
+  --color-paper: #eef2f8;
+  --color-surface: #ffffff;
+  --color-surface-sunken: #e6ebf3;
+  --color-ink: #172033;
+  --color-muted: #556178;
+  --color-line: #dbe2ec;
+  --color-line-strong: #b9c4d4;
+  --color-primary: #1f5fd1;
+  --color-primary-hover: #1a4fb0;
+  --color-primary-soft: #e3ecfc;
+  --color-on-primary: #ffffff;
+  --color-success: #1f7a43;
+  --color-success-soft: #dff3e6;
+  --color-accent: #b45309;
+  --color-accent-soft: #fdf0dc;
+  --color-danger: #c03a2b;
+  --color-danger-soft: #fbe4e1;
+  --color-info: #0f6f8f;
+  --color-info-soft: #ddf0f6;
+  --color-focus: #f59e0b;
+
+  /* Activity grid (GitHub-style) scale */
+  --heat-0: #e3e8ef;
+  --heat-1: #c6e9cf;
+  --heat-2: #8fd19e;
+  --heat-3: #4caf6a;
+  --heat-4: #1f7a43;
+  --heat-bad: #e07a6a;
+  --heat-info: #7fa9d6;
+  --heat-warn: #e8b64a;
+
+  /* Type */
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-ui: "Instrument Sans Variable", system-ui, sans-serif;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: 3rem;
+  --leading-tight: 1.15;
+  --leading-normal: 1.5;
+
+  /* Space (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Shape and depth */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-raised: 0 1px 0 rgb(23 32 51 / 0.04), 0 4px 16px rgb(23 32 51 / 0.06);
+  --shadow-overlay: 0 12px 40px rgb(23 32 51 / 0.18);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 120ms;
+  --duration-base: 220ms;
+  --duration-slow: 380ms;
+
+  /* Layout */
+  --tap-min: 44px;
+  --content-max: 1200px;
+}
+
+/*
+ * Dark: neutral blue-black surfaces (no green tint). Primary actions turn a calm blue;
+ * green is kept only for success states (paid, present, delivered).
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-paper: #0d1117;
+    --color-surface: #161b22;
+    --color-surface-sunken: #0a0d12;
+    --color-ink: #e6edf3;
+    --color-muted: #8d99a8;
+    --color-line: #252c37;
+    --color-line-strong: #39424f;
+    --color-primary: #6ea8fe;
+    --color-primary-hover: #8dbbff;
+    --color-primary-soft: #18263d;
+    --color-on-primary: #0a1220;
+    --color-success: #4ac26b;
+    --color-success-soft: #12291b;
+    --color-accent: #f0b73e;
+    --color-accent-soft: #33290f;
+    --color-danger: #f47067;
+    --color-danger-soft: #3a1d1b;
+    --color-info: #79c0ff;
+    --color-info-soft: #14243a;
+    --color-focus: #f0b73e;
+    --heat-0: #1b222c;
+    --heat-1: #0e4429;
+    --heat-2: #006d32;
+    --heat-3: #26a641;
+    --heat-4: #39d353;
+    --heat-bad: #da5a4f;
+    --heat-info: #3b82c4;
+    --heat-warn: #d29922;
+    --shadow-raised: 0 1px 0 rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.35);
+    --shadow-overlay: 0 12px 40px rgb(0 0 0 / 0.6);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #0d1117;
+  --color-surface: #161b22;
+  --color-surface-sunken: #0a0d12;
+  --color-ink: #e6edf3;
+  --color-muted: #8d99a8;
+  --color-line: #252c37;
+  --color-line-strong: #39424f;
+  --color-primary: #6ea8fe;
+  --color-primary-hover: #8dbbff;
+  --color-primary-soft: #18263d;
+  --color-on-primary: #0a1220;
+  --color-success: #4ac26b;
+  --color-success-soft: #12291b;
+  --color-accent: #f0b73e;
+  --color-accent-soft: #33290f;
+  --color-danger: #f47067;
+  --color-danger-soft: #3a1d1b;
+  --color-info: #79c0ff;
+  --color-info-soft: #14243a;
+  --color-focus: #f0b73e;
+  --heat-0: #1b222c;
+  --heat-1: #0e4429;
+  --heat-2: #006d32;
+  --heat-3: #26a641;
+  --heat-4: #39d353;
+  --heat-bad: #da5a4f;
+  --heat-info: #3b82c4;
+  --heat-warn: #d29922;
+  --shadow-raised: 0 1px 0 rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.35);
+  --shadow-overlay: 0 12px 40px rgb(0 0 0 / 0.6);
+}

@@ -1,0 +1,23 @@
+.ui-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+
+  & h1 {
+    font-size: var(--text-2xl);
+    letter-spacing: -0.01em;
+  }
+
+  & p {
+    margin-top: var(--space-1);
+    color: var(--color-muted);
+  }
+
+  & .ui-page-header__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+}

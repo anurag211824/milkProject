@@ -1,0 +1,30 @@
+.customer-profile-page {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+
+  & .customer-profile-page__back {
+    justify-self: start;
+    margin-left: calc(-1 * var(--space-3));
+  }
+
+  & .customer-profile-page__overview {
+    display: grid;
+    gap: var(--space-5);
+    min-width: 0;
+  }
+
+  & .customer-profile-page__panel {
+    display: grid;
+    gap: var(--space-4);
+    min-width: 0;
+    padding: var(--space-5);
+    border: 1px solid transparent;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+
+    & h2 {
+      font-size: var(--text-lg);
+    }
+  }
+}

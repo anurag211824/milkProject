@@ -1,0 +1,10 @@
+.ui-confirm-dialog__body {
+  color: var(--color-ink);
+}
+
+.ui-confirm-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}

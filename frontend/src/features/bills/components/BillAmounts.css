@@ -1,0 +1,69 @@
+.bill-amounts {
+  display: grid;
+  gap: var(--space-5);
+
+  & dl {
+    display: grid;
+    margin: 0;
+
+    & > div {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding: var(--space-2) 0;
+      border-bottom: 1px solid var(--color-line);
+    }
+
+    & dt {
+      color: var(--color-muted);
+    }
+
+    & dd {
+      margin: 0;
+      font-weight: 600;
+    }
+  }
+
+  & .bill-amounts__strong {
+    font-size: var(--text-lg);
+
+    & dt {
+      color: var(--color-ink);
+      font-weight: 600;
+    }
+  }
+
+  & .bill-amounts__due {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    background: var(--color-accent-soft);
+
+    & span {
+      color: var(--color-muted);
+      font-weight: 600;
+    }
+
+    & strong {
+      font-family: var(--font-display);
+      font-size: var(--text-3xl);
+      line-height: 1;
+    }
+
+    &[data-overdue] {
+      background: var(--color-danger-soft);
+
+      & strong {
+        color: var(--color-danger);
+      }
+    }
+  }
+}
+
+@media (min-width: 900px) {
+  .bill-amounts {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}

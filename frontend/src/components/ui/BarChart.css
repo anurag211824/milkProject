@@ -1,0 +1,76 @@
+.ui-bar-chart {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  min-width: 0;
+
+  & .ui-bar-chart__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  & .ui-bar-chart__title {
+    font-weight: 600;
+  }
+
+  & .ui-bar-chart__readout {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+
+  & .ui-bar-chart__empty {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+
+  & .ui-bar-chart__plot {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  & .ui-bar-chart__max {
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+  }
+
+  & .ui-bar-chart__bars {
+    display: flex;
+    align-items: stretch;
+    gap: 2px;
+    block-size: 9rem;
+    border-block-end: 1px solid var(--color-line);
+    background-image: linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
+    background-size: 100% 50%;
+  }
+
+  /* The hover target is the full column, bigger than the bar itself. */
+  & .ui-bar-chart__slot {
+    display: flex;
+    flex: 1 1 0;
+    align-items: flex-end;
+    min-inline-size: 0;
+    cursor: pointer;
+
+    &[data-active] .ui-bar-chart__bar {
+      background: var(--color-primary-hover);
+    }
+  }
+
+  & .ui-bar-chart__bar {
+    inline-size: 100%;
+    min-block-size: 2px;
+    border-radius: 4px 4px 0 0;
+    background: var(--color-primary);
+    transition: background var(--duration-fast) var(--ease-out);
+  }
+
+  & .ui-bar-chart__axis {
+    display: flex;
+    justify-content: space-between;
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+  }
+}

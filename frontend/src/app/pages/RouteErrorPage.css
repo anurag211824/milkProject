@@ -1,0 +1,4 @@
+.route-error-page {
+  display: block;
+  padding: var(--space-4);
+}

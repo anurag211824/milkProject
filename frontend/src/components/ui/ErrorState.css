@@ -1,0 +1,27 @@
+.ui-error-state {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  background: var(--color-danger-soft);
+
+  & svg {
+    color: var(--color-danger);
+  }
+
+  & h2 {
+    font-size: var(--text-lg);
+  }
+
+  & p {
+    max-width: 44ch;
+    color: var(--color-ink);
+  }
+
+  & .ui-button {
+    margin-top: var(--space-2);
+  }
+}

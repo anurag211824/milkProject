@@ -1,0 +1,40 @@
+.deliveries-page {
+  display: grid;
+  gap: var(--space-5);
+
+  & .deliveries-page__filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  & .deliveries-page__date {
+    width: auto;
+  }
+
+  & .deliveries-page__deliverer {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 22rem;
+
+    & span {
+      font-weight: 600;
+      font-size: var(--text-sm);
+    }
+  }
+
+  & .deliveries-page__list {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+    scroll-margin-top: 72px;
+  }
+}
+
+@media (min-width: 900px) {
+  .deliveries-page .deliveries-page__list {
+    grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+  }
+}

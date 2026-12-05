@@ -1,0 +1,17 @@
+.pay-staff-dialog {
+  display: grid;
+  gap: var(--space-4);
+
+  & .pay-staff-dialog__row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: var(--space-4);
+  }
+
+  & .pay-staff-dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-3);
+  }
+}

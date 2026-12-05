@@ -1,0 +1,8 @@
+.payments-page {
+  display: grid;
+  gap: var(--space-5);
+
+  & > .ui-segmented {
+    justify-self: start;
+  }
+}

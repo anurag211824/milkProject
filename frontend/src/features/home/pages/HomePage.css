@@ -1,0 +1,104 @@
+.home-page {
+  display: grid;
+  gap: var(--space-5);
+
+  & .home-page__today {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  & .home-page__date {
+    color: var(--color-muted);
+    font-weight: 600;
+  }
+
+  & .home-page__title {
+    font-size: var(--text-2xl);
+  }
+
+  & .home-page__subtitle {
+    font-size: var(--text-lg);
+  }
+
+  & .home-page__tasks {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  & .home-page__tasks li {
+    animation: home-page-tile-in var(--duration-slow) var(--ease-out) both;
+    animation-delay: calc(var(--tile-index, 0) * 50ms);
+  }
+
+  & .home-page__task {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: 84px;
+    padding: var(--space-4);
+    border: 1px solid transparent;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    text-decoration: none;
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+
+    &:hover {
+      border-color: var(--color-primary);
+    }
+
+    &:active {
+      transform: scale(0.99);
+    }
+  }
+
+  & .home-page__task-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-md);
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+  }
+
+  & .home-page__task-text {
+    display: grid;
+    flex: 1;
+    gap: 2px;
+  }
+
+  & .home-page__task-label {
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+
+  & .home-page__task-description {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+
+  & .home-page__task-arrow {
+    color: var(--color-muted);
+  }
+}
+
+@media (min-width: 900px) {
+  .home-page .home-page__tasks {
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  }
+}
+
+@keyframes home-page-tile-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

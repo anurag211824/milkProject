@@ -1,0 +1,11 @@
+.cancel-bill-dialog {
+  display: grid;
+  gap: var(--space-4);
+
+  & .cancel-bill-dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-3);
+  }
+}

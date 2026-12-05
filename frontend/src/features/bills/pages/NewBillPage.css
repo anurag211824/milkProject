@@ -1,0 +1,42 @@
+.new-bill-page {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 40rem;
+
+  & .new-bill-page__back,
+  & .new-bill-page__change {
+    justify-self: start;
+    margin-left: calc(-1 * var(--space-3));
+  }
+
+  & .new-bill-page__steps {
+    display: flex;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+
+    & li {
+      flex: 1;
+      padding: var(--space-2) var(--space-3);
+      border-top: 4px solid var(--color-line);
+      color: var(--color-muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      counter-increment: step;
+
+      &::before {
+        content: counter(step) ". ";
+      }
+
+      &[data-done] {
+        border-top-color: var(--color-success);
+      }
+
+      &[aria-current="step"] {
+        border-top-color: var(--color-primary);
+        color: var(--color-ink);
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+.messages-page {
+  display: grid;
+  gap: var(--space-5);
+
+  & .messages-page__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+}

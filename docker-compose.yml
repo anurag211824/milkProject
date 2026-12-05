@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: milk-business-db
+    environment:
+      POSTGRES_USER: milk
+      POSTGRES_PASSWORD: milk
+      POSTGRES_DB: milk_business
+      TZ: Asia/Kolkata
+    ports:
+      - "5432:5432"
+    volumes:
+      - milk_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U milk -d milk_business"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  milk_pg_data:

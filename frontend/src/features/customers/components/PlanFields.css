@@ -1,0 +1,22 @@
+.plan-fields {
+  display: grid;
+  gap: var(--space-4);
+
+  & .plan-fields__question {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+
+    & p {
+      font-weight: 600;
+      font-size: var(--text-sm);
+    }
+  }
+
+  & .plan-fields__litres,
+  & .plan-fields__row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: var(--space-4);
+  }
+}

@@ -1,0 +1,15 @@
+.app-loading {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-4);
+  min-height: 100dvh;
+  color: var(--color-primary);
+  animation: app-loading-in var(--duration-slow) var(--ease-out) 150ms both;
+}
+
+@keyframes app-loading-in {
+  from {
+    opacity: 0;
+  }
+}

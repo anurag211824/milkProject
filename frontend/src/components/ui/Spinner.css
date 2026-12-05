@@ -1,0 +1,13 @@
+.ui-spinner {
+  display: inline-flex;
+
+  & svg {
+    animation: ui-spinner-turn 800ms linear infinite;
+  }
+}
+
+@keyframes ui-spinner-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}

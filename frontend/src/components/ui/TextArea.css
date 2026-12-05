@@ -1,0 +1,6 @@
+.ui-textarea {
+  min-height: 5rem;
+  padding: var(--space-3);
+  resize: vertical;
+  line-height: var(--leading-normal);
+}

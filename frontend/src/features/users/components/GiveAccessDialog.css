@@ -1,0 +1,22 @@
+.give-access-dialog {
+  display: grid;
+  gap: var(--space-4);
+
+  & .give-access-dialog__password {
+    display: flex;
+    gap: var(--space-2);
+
+    & .ui-input {
+      flex: 1;
+      font-size: var(--text-lg);
+      letter-spacing: 0.04em;
+    }
+  }
+
+  & .give-access-dialog__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+}

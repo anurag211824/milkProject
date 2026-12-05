@@ -1,0 +1,31 @@
+.users-page {
+  display: grid;
+  gap: var(--space-5);
+
+  & .users-page__filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  & .users-page__name {
+    display: grid;
+    color: var(--color-ink);
+    text-decoration: none;
+
+    &:hover strong {
+      color: var(--color-primary);
+      text-decoration: underline;
+    }
+
+    & span {
+      color: var(--color-muted);
+      font-size: var(--text-sm);
+    }
+  }
+
+  & .users-page__muted {
+    color: var(--color-muted);
+  }
+}

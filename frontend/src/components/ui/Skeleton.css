@@ -1,0 +1,28 @@
+.ui-skeleton {
+  display: grid;
+  gap: var(--space-2);
+
+  & .ui-skeleton__row {
+    display: block;
+    height: var(--skeleton-height, 48px);
+    border-radius: var(--radius-md);
+    background: linear-gradient(
+      90deg,
+      var(--color-surface-sunken) 0%,
+      var(--color-line) 50%,
+      var(--color-surface-sunken) 100%
+    );
+    background-size: 200% 100%;
+    animation: ui-skeleton-shimmer 1.4s ease-in-out infinite;
+    animation-delay: var(--skeleton-delay, 0ms);
+  }
+}
+
+@keyframes ui-skeleton-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
